@@ -51,7 +51,7 @@ def detect():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--caption-file", required=True)
+    ap.add_argument("--caption-file", required=False)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--check", action="store_true", help="only verify the token, never posts")
     ap.add_argument("urls", nargs="*")
@@ -59,6 +59,7 @@ def main():
     if a.check:
         if not TOKEN: sys.exit("IG_ACCESS_TOKEN not set")
         detect(); return
+    if not a.caption_file: sys.exit("--caption-file is required to publish")
     caption = open(a.caption_file, encoding="utf-8").read().strip()
     if not 2 <= len(a.urls) <= 10:
         sys.exit("carousel needs 2-10 images")
